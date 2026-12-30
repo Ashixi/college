@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web-app-shumko
+  labels:
+    app: web-app-shumko
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: web-app-shumko
+  template:
+    metadata:
+      labels:
+        app: web-app-shumko
+    spec:
+      containers:
+        - name: web
+          image: nginx:alpine
+          ports:
+            - containerPort: 80
